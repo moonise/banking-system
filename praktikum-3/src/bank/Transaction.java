@@ -1,15 +1,11 @@
 package bank;
 
 /**
- * Abstrakte Oberklasse für Zahlungen und Überweisungen.
- * Speichert die gemeinsamen Daten und implementiert deren Vergleich und Textdarstellung.
+ eine abstrakt klasse ist eine klasse, die keinen direkten objekten erzeugt werden können.
  */
 public abstract class Transaction implements CalculateBill {
-    /** Datum der Transaktion als Text. */
     private String date;
-    /** Ursprünglicher Betrag ohne berechnete Gebühren. */
     private double amount;
-    /** Beschreibung der Transaktion. */
     private String description;
 
     /**
@@ -21,15 +17,15 @@ public abstract class Transaction implements CalculateBill {
     public Transaction(String date, double amount, String description) {
         setDate(date);
         // Die Unterklassen validieren besondere Betragsregeln selbst.
-        this.amount = amount;
         setDescription(description);
+        setAmount(amount);
     }
 
     /**
      * Kopiert die gemeinsamen Attribute einer Transaktion.
      * @param other die zu kopierende Transaktion, darf nicht null sein
      */
-    //this(..) Damit wird ein anderer Konstruktor derselben Klasse aufgerufen.
+    //mit this methode rufe ich die andere konstruktor derselben klasse auf
     public Transaction(Transaction other) {
         this(other.date, other.amount, other.description);
     }
@@ -39,6 +35,7 @@ public abstract class Transaction implements CalculateBill {
      * @return die Textdarstellung der gemeinsamen Attribute
      */
     @Override
+    //tostring methode gibt eine lesbare string darstellung eines objekt zurück.
     public String toString() {
         return "Date=" + date + ", Amount=" + calculate()
                 + ", Description=" + description;
@@ -64,14 +61,6 @@ public abstract class Transaction implements CalculateBill {
     }
 
 
-    /**
-     * Liefert einen zu equals passenden Hashwert der gemeinsamen Attribute.
-     * @return der Hashwert der gemeinsamen Daten und der konkreten Klasse
-     */
-    @Override
-    public int hashCode() {
-        return java.util.Objects.hash(getClass(), date, amount, description);
-    }
 
     /**
      * Liefert das Datum als Text.

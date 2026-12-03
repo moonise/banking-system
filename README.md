@@ -1,38 +1,42 @@
-# Banking System
+# Banking System — OOS Practicums
 
-A Java banking system in development, starting with a transaction model for payments and transfers.
+Java coursework for Objektorientierte Softwareentwicklung (OOS).
+Each practicum is an independent snapshot and is compiled separately.
 
-## Current features
+| Project | Contents |
+| --- | --- |
+| [Praktikum 1](praktikum-1) | Payment and Transfer, constructors, accessors and console examples |
+| [Praktikum 2](praktikum-2) | Abstract Transaction, CalculateBill, inheritance, calculations, equals and toString |
+| [Praktikum 3](praktikum-3) | Bank interface, account management, exceptions, incoming/outgoing transfers and two balance implementations |
 
-- Shared transaction data: date, amount and description.
-- Deposits and withdrawals with configurable fee rates.
-- Transfers with sender and recipient information.
-- Copy constructors, value comparison and matching hash codes.
-- Console demo with automated checks for calculations and validation.
-- UML class diagram in [UML.svg](UML.svg), with editable [PlantUML source](UML.puml).
+Praktikum 4 (JSON persistence with Gson and JUnit 5 tests) is planned and has not been implemented yet.
 
 ## Run
 
-Requires JDK 17 or later. No external dependencies.
+Requires JDK 17 or later. These three projects have no external dependencies.
+From the repository root, choose one practicum (example: Praktikum 3):
 
 ```sh
-mkdir -p out
-javac --release 17 -encoding UTF-8 -d out src/bank/*.java src/Main.java
-java -cp out Main
+mkdir -p out/praktikum-3
+find praktikum-3/src -name '*.java' > out/praktikum-3/sources.txt
+javac --release 17 -encoding UTF-8 -d out/praktikum-3 @out/praktikum-3/sources.txt
+java -cp out/praktikum-3 Main
 ```
 
-The demo prints transaction examples and check results. Invalid-value messages are expected for the validation checks. A successful run ends with `Alle automatischen Prüfungen erfolgreich.`
+Replace `praktikum-3` with `praktikum-1` or `praktikum-2` to run another version.
+Do not compile the three versions together: they contain classes with the same names.
+In IntelliJ, open an individual practicum folder and mark `src` as its source root.
+
+Praktikum 3 demonstrates balances of 930 and, after removing a withdrawal, 1150 for Adam,
+and 475 for Eva. `Erwarteter Fehler` messages demonstrate deliberately triggered exceptions.
+The alternative bank interprets transfer direction from the sender when calculating balances;
+sorting and filtering use `calculate()` results as specified by the Bank interface.
 
 ## Documentation
 
-Generate API documentation from the source comments:
+Praktikum 2 and 3 include UML diagrams (`UML.svg`) and editable PlantUML sources (`UML.puml`).
+The source files include Javadoc and study notes. Generated documentation, compiled classes
+and local IDE settings are excluded from Git.
 
-```sh
-javadoc -encoding UTF-8 -d doc src/bank/*.java src/Main.java
-```
-
-Open `doc/index.html` to browse it.
-
-## Project status
-
-The current version provides the transaction layer. Account management, persistence and a user interface are not implemented yet. Amounts currently use `double`; this prototype is intended for development and demonstration.
+Amounts use `double` as required by the coursework; small floating-point representation
+artifacts can appear in console output.

@@ -1,5 +1,7 @@
 package bank;
 
+import bank.exceptions.TransactionAttributeException;
+
 /** Eine gebührenfreie Überweisung von einem Sender an einen Empfänger. */
 public class Transfer extends Transaction {
     /** Name des Senders; darf null sein. */
@@ -9,16 +11,14 @@ public class Transfer extends Transaction {
 
     /**
      * Erstellt eine Überweisung ohne Angaben zu Sender und Empfänger.
-     * Ein ungültiger Anfangsbetrag wird abgelehnt;
-     * der Betrag bleibt dann beim Anfangswert 0.0.
+     * Ein ungültiger Anfangsbetrag führt zu einer Exception.
      * @param date das Datum als Text
      * @param amount der gewünschte positive Betrag
      * @param description die Beschreibung
+     * @throws TransactionAttributeException bei ungültigem Betrag
      */
     public Transfer(String date, double amount, String description) {
-        super(date, 0.0, description);
-
-        setAmount(amount);
+        super(date, amount, description);
     }
 
     /**
@@ -28,6 +28,7 @@ public class Transfer extends Transaction {
      * @param description die Beschreibung
      * @param sender der Sender oder null
      * @param recipient der Empfänger oder null
+     * @throws TransactionAttributeException bei ungültigem Betrag
      */
     public Transfer(String date, double amount, String description,
                     String sender, String recipient) {
@@ -48,15 +49,16 @@ public class Transfer extends Transaction {
 
     /**
      * Prüft den Betrag und übernimmt nur positive Werte.
-     * Bei ungültigen Werten bleibt der alte Betrag unverändert.
+     * Bei ungültigen Werten wird eine Exception geworfen; der alte Betrag bleibt unverändert.
      * @param amount der gewünschte neue Betrag
+     * @throws TransactionAttributeException bei einem ungültigen Betrag
      */
     @Override
     public void setAmount(double amount) {
-        if (amount > 0) {
+        if (Double.isFinite(amount) && amount > 0) {
             super.setAmount(amount);
         } else {
-            System.out.println("Fehler: Der Transfer-Betrag muss positiv sein.");
+            throw new TransactionAttributeException("Der Transfer-Betrag muss positiv und endlich sein.");
         }
     }
 
@@ -64,6 +66,7 @@ public class Transfer extends Transaction {
      * Liefert den Betrag ohne Gebühren und ohne ihn zu verändern.
      * @return der gespeicherte Betrag
      */
+    //In Transfer ist calculate ebenfalls implementiert -> da keine gebühren anfallen
     @Override
     public double calculate() {
         return getAmount();
@@ -94,14 +97,6 @@ public class Transfer extends Transaction {
     }
 
 
-    /**
-     * Liefert einen zu equals passenden Hashwert für alle Attribute.
-     * @return der Hashwert dieser Überweisung
-     */
-    @Override
-    public int hashCode() {
-        return java.util.Objects.hash(super.hashCode(), sender, recipient);
-    }
 
     /**
      * Liefert den Sender.

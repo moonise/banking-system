@@ -14,7 +14,6 @@ abstract class Transaction {
 + Transaction(other : Transaction)
 + toString() : String
 + equals(obj : Object) : boolean
-+ hashCode() : int
 + getDate() : String
 + setDate(date : String) : void
 + getAmount() : double
@@ -32,7 +31,6 @@ class Payment {
 + calculate() : double
 + toString() : String
 + equals(obj : Object) : boolean
-+ hashCode() : int
 + getIncomingInterest() : double
 + setIncomingInterest(incomingInterest : double) : void
 + getOutgoingInterest() : double
@@ -49,7 +47,6 @@ class Transfer {
 + calculate() : double
 + toString() : String
 + equals(obj : Object) : boolean
-+ hashCode() : int
 + getSender() : String
 + setSender(sender : String) : void
 + getRecipient() : String
@@ -62,7 +59,6 @@ Transfer --|> Transaction
 class Main {
 --
 {static} + main(args : String[]) : void
-{static} - check(name : String, condition : boolean) : void
 }
 Main ..> Payment : uses
 Main ..> Transfer : uses

@@ -1,7 +1,10 @@
 package bank;
 
-/** Eine Ein- oder Auszahlung mit Gebühren für eingehende und ausgehende Beträge.
- * extends bedeutet Vererbung. Payment erbt von Transaction. */
+import bank.exceptions.TransactionAttributeException;
+
+//vererbung bedeutet, das eine unterklasse eine oberklasse erweitert
+//payment und transfer erben mit extends von der abstrakt klasse transaction.
+/** Eine Ein- oder Auszahlung mit bankabhängigen Gebühren. */
 public class Payment extends Transaction {
     /** Gebührensatz für Einzahlungen im Intervall [0, 1]. */
     private double incomingInterest;
@@ -25,6 +28,7 @@ public class Payment extends Transaction {
      * @param description die Beschreibung
      * @param incomingInterest der Satz für Einzahlungen zwischen 0 und 1
      * @param outgoingInterest der Satz für Auszahlungen zwischen 0 und 1
+     * @throws TransactionAttributeException bei ungültigen Gebührensätzen
      */
     public Payment(String date, double amount, String description,
                    double incomingInterest, double outgoingInterest) {
@@ -65,6 +69,8 @@ public class Payment extends Transaction {
      * Ergänzt die gemeinsamen Daten um die beiden Gebührensätze.
      * @return die Textdarstellung mit dem berechneten Betrag
      */
+    //toString gibt eine lesbare string darstellung eines objekts zurück
+    //super.toString rufe ich die Methode der Oberklasse Transaction auf
     @Override
     public String toString() {
         return "Payment[" + super.toString()
@@ -87,14 +93,6 @@ public class Payment extends Transaction {
     }
 
 
-    /**
-     * Liefert einen zu equals passenden Hashwert für alle Attribute.
-     * @return der Hashwert dieser Zahlung
-     */
-    @Override
-    public int hashCode() {
-        return java.util.Objects.hash(super.hashCode(), incomingInterest, outgoingInterest);
-    }
 
     /**
      * Liefert den Gebührensatz incomingInterest.
@@ -104,16 +102,12 @@ public class Payment extends Transaction {
         return incomingInterest;
     }
 
-    /**
-     * Überprüft und setzt den Gebührensatz.
-     * Bei ungültigen Werten wird eine Meldung ausgegeben; der alte Wert bleibt.
-     * @param incomingInterest der neue, endliche Satz zwischen 0 und 1
-     */
+    //etter prüft, ob incomingInterest zwischen 0 und 1 liegt.
     public void setIncomingInterest(double incomingInterest) {
         if (incomingInterest >= 0 && incomingInterest <= 1) {
             this.incomingInterest = incomingInterest;
         } else {
-            System.out.println("Fehler: incomingInterest muss zwischen 0 und 1 liegen.");
+            throw new TransactionAttributeException("incomingInterest muss zwischen 0 und 1 liegen."); //degilse exception firlatir
         }
     }
 
@@ -127,14 +121,15 @@ public class Payment extends Transaction {
 
     /**
      * Überprüft und setzt den Gebührensatz.
-     * Bei ungültigen Werten wird eine Meldung ausgegeben; der alte Wert bleibt.
+     * Bei ungültigen Werten wird eine Exception geworfen; der alte Wert bleibt.
      * @param outgoingInterest der neue, endliche Satz zwischen 0 und 1
+     * @throws TransactionAttributeException bei einem ungültigen Satz
      */
     public void setOutgoingInterest(double outgoingInterest) {
         if (outgoingInterest >= 0 && outgoingInterest <= 1) {
             this.outgoingInterest = outgoingInterest;
         } else {
-            System.out.println("Fehler: outgoingInterest muss zwischen 0 und 1 liegen.");
+            throw new TransactionAttributeException("outgoingInterest muss zwischen 0 und 1 liegen.");
         }
     }
 }

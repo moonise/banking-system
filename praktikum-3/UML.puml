@@ -1,0 +1,180 @@
+@startuml
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam linetype ortho
+top to bottom direction
+package bank {
+interface Bank {
+--
++ createAccount(account : String) : void
++ createAccount(account : String, transactions : List<Transaction>) : void
++ addTransaction(account : String, transaction : Transaction) : void
++ removeTransaction(account : String, transaction : Transaction) : void
++ containsTransaction(account : String, transaction : Transaction) : boolean
++ getAccountBalance(account : String) : double
++ getTransactions(account : String) : List<Transaction>
++ getTransactionsSorted(account : String, asc : boolean) : List<Transaction>
++ getTransactionsByType(account : String, positive : boolean) : List<Transaction>
+}
+interface CalculateBill {
+--
++ calculate() : double
+}
+class IncomingTransfer {
+--
++ IncomingTransfer(date : String, amount : double, description : String, sender : String, recipient : String)
++ calculate() : double
+}
+class OutgoingTransfer {
+--
++ OutgoingTransfer(date : String, amount : double, description : String, sender : String, recipient : String)
++ calculate() : double
+}
+class Payment {
+- incomingInterest : double
+- outgoingInterest : double
+--
++ Payment(date : String, amount : double, description : String)
++ Payment(date : String, amount : double, description : String, incomingInterest : double, outgoingInterest : double)
++ Payment(other : Payment)
++ calculate() : double
++ toString() : String
++ equals(obj : Object) : boolean
++ getIncomingInterest() : double
++ setIncomingInterest(incomingInterest : double) : void
++ getOutgoingInterest() : double
++ setOutgoingInterest(outgoingInterest : double) : void
+}
+class PrivateBank {
+- name : String
+- incomingInterest : double
+- outgoingInterest : double
+- accountsToTransactions : Map<String, List<Transaction>>
+--
++ PrivateBank(name : String, incomingInterest : double, outgoingInterest : double)
++ PrivateBank(other : PrivateBank)
++ getName() : String
++ setName(name : String) : void
++ getIncomingInterest() : double
++ setIncomingInterest(incomingInterest : double) : void
++ getOutgoingInterest() : double
++ setOutgoingInterest(outgoingInterest : double) : void
++ toString() : String
++ equals(obj : Object) : boolean
++ createAccount(account : String) : void
++ createAccount(account : String, transactions : List<Transaction>) : void
++ addTransaction(account : String, transaction : Transaction) : void
+- addToList(transactions : List<Transaction>, transaction : Transaction) : void
++ removeTransaction(account : String, transaction : Transaction) : void
++ containsTransaction(account : String, transaction : Transaction) : boolean
++ getAccountBalance(account : String) : double
++ getTransactions(account : String) : List<Transaction>
++ getTransactionsSorted(account : String, asc : boolean) : List<Transaction>
++ getTransactionsByType(account : String, positive : boolean) : List<Transaction>
+}
+class PrivateBankAlt {
+- name : String
+- incomingInterest : double
+- outgoingInterest : double
+- accountsToTransactions : Map<String, List<Transaction>>
+--
++ PrivateBankAlt(name : String, incomingInterest : double, outgoingInterest : double)
++ PrivateBankAlt(other : PrivateBankAlt)
++ getName() : String
++ setName(name : String) : void
++ getIncomingInterest() : double
++ setIncomingInterest(incomingInterest : double) : void
++ getOutgoingInterest() : double
++ setOutgoingInterest(outgoingInterest : double) : void
++ toString() : String
++ equals(obj : Object) : boolean
++ createAccount(account : String) : void
++ createAccount(account : String, transactions : List<Transaction>) : void
++ addTransaction(account : String, transaction : Transaction) : void
+- addToList(transactions : List<Transaction>, transaction : Transaction) : void
++ removeTransaction(account : String, transaction : Transaction) : void
++ containsTransaction(account : String, transaction : Transaction) : boolean
++ getAccountBalance(account : String) : double
++ getTransactions(account : String) : List<Transaction>
++ getTransactionsSorted(account : String, asc : boolean) : List<Transaction>
++ getTransactionsByType(account : String, positive : boolean) : List<Transaction>
+}
+abstract class Transaction {
+- date : String
+- amount : double
+- description : String
+--
++ Transaction(date : String, amount : double, description : String)
++ Transaction(other : Transaction)
++ toString() : String
++ equals(obj : Object) : boolean
++ getDate() : String
++ setDate(date : String) : void
++ getAmount() : double
++ setAmount(amount : double) : void
++ getDescription() : String
++ setDescription(description : String) : void
+}
+class Transfer {
+- sender : String
+- recipient : String
+--
++ Transfer(date : String, amount : double, description : String)
++ Transfer(date : String, amount : double, description : String, sender : String, recipient : String)
++ Transfer(other : Transfer)
++ setAmount(amount : double) : void
++ calculate() : double
++ toString() : String
++ equals(obj : Object) : boolean
++ getSender() : String
++ setSender(sender : String) : void
++ getRecipient() : String
++ setRecipient(recipient : String) : void
+}
+Transaction ..|> CalculateBill
+Payment --|> Transaction
+Transfer --|> Transaction
+IncomingTransfer --|> Transfer
+OutgoingTransfer --|> Transfer
+PrivateBank ..|> Bank
+PrivateBankAlt ..|> Bank
+PrivateBank "1" --> "0..*" Transaction : accountsToTransactions
+PrivateBankAlt "1" --> "0..*" Transaction : accountsToTransactions
+package exceptions {
+class AccountAlreadyExistsException {
++ AccountAlreadyExistsException(message : String)
+}
+AccountAlreadyExistsException --|> Exception
+class AccountDoesNotExistException {
++ AccountDoesNotExistException(message : String)
+}
+AccountDoesNotExistException --|> Exception
+class TransactionAlreadyExistException {
++ TransactionAlreadyExistException(message : String)
+}
+TransactionAlreadyExistException --|> Exception
+class TransactionDoesNotExistException {
++ TransactionDoesNotExistException(message : String)
+}
+TransactionDoesNotExistException --|> Exception
+class TransactionAttributeException {
++ TransactionAttributeException(message : String)
+}
+TransactionAttributeException --|> RuntimeException
+}
+Bank ..> AccountAlreadyExistsException
+Bank ..> AccountDoesNotExistException
+Bank ..> TransactionAlreadyExistException
+Bank ..> TransactionDoesNotExistException
+Bank ..> TransactionAttributeException
+Payment ..> TransactionAttributeException
+Transfer ..> TransactionAttributeException
+}
+class Main {
+{static} + main(args : String[]) : void
+}
+Main ..> Bank
+Main ..> PrivateBank
+Main ..> PrivateBankAlt
+@enduml

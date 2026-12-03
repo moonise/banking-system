@@ -72,4 +72,4 @@
 <path d="M1680.0,1100 V1040 H1125 V979" fill="none" stroke="#243746" stroke-width="2" marker-end="url(#triangle)" />
 <path d="M950,180 H2130 V270" fill="none" stroke="#243746" stroke-width="2" stroke-dasharray="8 6" marker-end="url(#open)" />
 <text x="1450" y="165" font-size="18">Main verwendet Typen aus bank</text>
-<text x="50" y="1780" font-size="18">+ public   − private   |   kursiv: abstrakt   |   unterstrichen: static   |   geerbte Methoden nicht erneut aufgeführt</text><text x="639" y="808" font-family="monospace" font-size="16.00">+ hashCode() : int</text><text x="64" y="1399" font-family="monospace" font-size="16.00">+ hashCode() : int</text><text x="1174" y="1425" font-family="monospace" font-size="16.00">+ hashCode() : int</text><text x="64" y="218" font-family="monospace" font-size="16.00" text-decoration="underline">- check(name : String, condition : boolean) : void</text></g></svg>
+<text x="50" y="1780" font-size="18">+ public   − private   |   kursiv: abstrakt   |   unterstrichen: static   |   geerbte Methoden nicht erneut aufgeführt</text></g></svg>
