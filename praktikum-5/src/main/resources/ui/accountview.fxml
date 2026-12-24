@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ui.AccountViewController" spacing="18" style="-fx-font-size: 15px;">
+    <padding><Insets top="28" right="28" bottom="24" left="28"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="16">
+
+        <Button text="Zurück" onAction="#back"/>
+
+        <Label fx:id="accountName" style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="balanceLabel" style="-fx-font-size: 18px;"/>
+    </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Anzeige:"/>
+        <ComboBox fx:id="displayMode" value="Alle Transaktionen" onAction="#refresh" prefWidth="230">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="Alle Transaktionen"/>
+                    <String fx:value="Aufsteigend"/>
+                    <String fx:value="Absteigend"/>
+                    <String fx:value="Nur positive Beträge"/>
+                    <String fx:value="Nur negative Beträge"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Button text="Neue Transaktion" onAction="#createTransaction"/>
+    </HBox>
+    <ListView fx:id="transactionList" VBox.vgrow="ALWAYS" onContextMenuRequested="#selectTransaction">
+
+        <placeholder><Label text="Keine Transaktionen für diese Anzeige."/></placeholder>
+
+        <contextMenu>
+            <ContextMenu>
+                <items><MenuItem text="Löschen" onAction="#deleteTransaction"/></items>
+            </ContextMenu>
+        </contextMenu>
+    </ListView>
+    <Label text="Rechtsklick auf eine Transaktion: Löschen." style="-fx-font-size: 13px;"/>
+</VBox>

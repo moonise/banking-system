@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/22" xmlns:fx="http://javafx.com/fxml/1"
+
+      fx:controller="ui.MainViewController" spacing="18" style="-fx-font-size: 15px;">
+    <padding><Insets top="28" right="28" bottom="24" left="28"/></padding>
+    <Label text="Meine Bank" style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Konten" style="-fx-font-size: 18px;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Auswählen" onAction="#openAccount"/>
+
+        <Button text="Neues Konto" onAction="#createAccount"/>
+    </HBox>
+
+    <ListView fx:id="accountList" VBox.vgrow="ALWAYS" onContextMenuRequested="#selectAccount">
+        <placeholder><Label text="Noch keine Konten. Erstellen Sie ein neues Konto."/></placeholder>
+        <contextMenu>
+            <ContextMenu>
+                <items>
+                    <MenuItem text="Auswählen" onAction="#openAccount"/>
+                    <MenuItem text="Löschen" onAction="#deleteAccount"/>
+                </items>
+            </ContextMenu>
+        </contextMenu>
+    </ListView>
+    <Label text="Rechtsklick auf ein Konto: Auswählen oder Löschen." style="-fx-font-size: 13px;"/>
+</VBox>
