@@ -5,11 +5,11 @@ Each practicum is an independent snapshot and is compiled separately.
 
 | Project | Contents |
 | --- | --- |
-| [Praktikum 1](praktikum-1) | Payment and Transfer, constructors, accessors and console examples |
-| [Praktikum 2](praktikum-2) | Abstract Transaction, CalculateBill, inheritance, calculations, equals and toString |
-| [Praktikum 3](praktikum-3) | Bank interface, account management, exceptions, incoming/outgoing transfers and two balance implementations |
-| [Praktikum 4](praktikum-4) | JSON persistence with Gson and JUnit 5 tests |
-| [Praktikum 5](praktikum-5) | JavaFX account and transaction management with FXML views |
+| [Transaction basics](transaction-basics) | Payment and Transfer, constructors, accessors and console examples |
+| [Transaction inheritance](transaction-inheritance) | Abstract Transaction, CalculateBill, inheritance, calculations, equals and toString |
+| [Account management](account-management) | Bank interface, account management, exceptions, incoming/outgoing transfers and two balance implementations |
+| [JSON persistence](json-persistence) | JSON persistence with Gson and JUnit 5 tests |
+| [JavaFX banking app](javafx-banking-app) | JavaFX account and transaction management with FXML views |
 
 Praktikum 4 and 5 are independent Maven projects based on the previous practicum.
 
@@ -19,13 +19,13 @@ Requires JDK 17 or later. Praktikum 1–3 have no external dependencies.
 From the repository root, choose one practicum (example: Praktikum 3):
 
 ```sh
-mkdir -p out/praktikum-3
-find praktikum-3/src -name '*.java' > out/praktikum-3/sources.txt
-javac --release 17 -encoding UTF-8 -d out/praktikum-3 @out/praktikum-3/sources.txt
-java -cp out/praktikum-3 Main
+mkdir -p out/account-management
+find account-management/src -name '*.java' > out/account-management/sources.txt
+javac --release 17 -encoding UTF-8 -d out/account-management @out/account-management/sources.txt
+java -cp out/account-management Main
 ```
 
-Replace `praktikum-3` with `praktikum-1` or `praktikum-2` to run another version.
+Replace `account-management` with `transaction-basics` or `transaction-inheritance` to run another version.
 Do not compile the different versions together: they contain classes with the same names.
 In IntelliJ, open an individual practicum folder and mark `src` as its source root.
 
@@ -38,14 +38,14 @@ For Praktikum 4 and 5, open the individual `pom.xml` as a Maven project.
 Run the tests from the repository root:
 
 ```sh
-mvn -f praktikum-4/pom.xml test
-mvn -f praktikum-5/pom.xml test
+mvn -f json-persistence/pom.xml test
+mvn -f javafx-banking-app/pom.xml test
 ```
 
 Start the JavaFX application from its project folder:
 
 ```sh
-cd praktikum-5
+cd javafx-banking-app
 mvn javafx:run
 ```
 
